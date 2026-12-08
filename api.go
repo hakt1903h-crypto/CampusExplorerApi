@@ -171,16 +171,28 @@ func (c *EldenRingClient) fetchJSON(endpoint string, target any) error {
 }
 
 func parseHP(raw string) float64 {
-	cleaned := strings.ReplaceAll(raw, ",", "")
-	cleaned = strings.ReplaceAll(cleaned, ".", "")
-	cleaned = strings.TrimSpace(cleaned)
-	parts := strings.Fields(cleaned)
-	for _, p := range parts {
-		if v, err := strconv.ParseFloat(p, 64); err == nil {
-			return v
+	var num strings.Builder
+	started := false
+	for _, r := range raw {
+		if r >= '0' && r <= '9' {
+			num.WriteRune(r)
+			started = true
+		} else if r == '.' && started && !strings.Contains(num.String(), ".") {
+			num.WriteRune(r)
+		} else if r == ',' {
+			continue
+		} else if started {
+			break
 		}
 	}
-	return 0
+	if num.Len() == 0 {
+		return 0
+	}
+	v, err := strconv.ParseFloat(num.String(), 64)
+	if err != nil {
+		return 0
+	}
+	return v
 }
 
 func sumAttack(stats []StatValue) float64 {
@@ -216,6 +228,10 @@ func bossToCatalogItem(b Boss) CatalogItem {
 		loc = "Entre-Terre"
 	}
 	hp := parseHP(b.HealthPoints)
+	secondary := fmt.Sprintf("Localisation : %s | Drops : %d", loc, len(b.Drops))
+	if strings.TrimSpace(b.HealthPoints) != "" && hp == 0 {
+		secondary += " | PV bruts : " + strings.TrimSpace(b.HealthPoints)
+	}
 	return CatalogItem{
 		ID:          b.ID,
 		Resource:    "bosses",
@@ -223,7 +239,7 @@ func bossToCatalogItem(b Boss) CatalogItem {
 		Image:       b.Image,
 		Description: b.Description,
 		Category:    loc,
-		Secondary:   fmt.Sprintf("Localisation : %s | Drops : %d", loc, len(b.Drops)),
+		Secondary:   secondary,
 		MetricLabel: "PV",
 		MetricValue: hp,
 		Location:    loc,

@@ -1,0 +1,26 @@
+{{define "content"}}
+<section>
+  <h1>Mes Favoris</h1>
+  {{if .Favorites}}
+  <div class="items-grid">
+    {{range .Favorites}}
+    <article class="card item-card">
+      <h3>{{.Name}}</h3>
+      <p class="meta">Type : {{.Resource}} · {{.Category}}</p>
+      <p class="desc">{{.Description}}</p>
+      <div class="card-actions">
+        <a class="btn" href="/detail?type={{.Resource}}&id={{.ID}}">Fiche détail</a>
+        <form method="POST" action="/favoris" class="inline-form">
+          <input type="hidden" name="type" value="{{.Resource}}">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button type="submit" class="btn btn-secondary">Retirer</button>
+        </form>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <p class="empty-msg">Aucun élément enregistré dans les favoris pour le moment.</p>
+  {{end}}
+</section>
+{{end}}

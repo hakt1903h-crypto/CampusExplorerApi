@@ -1,0 +1,102 @@
+{{define "content"}}
+{{$q := .Catalog.Query}}
+<section>
+  <h1>Catalogue — {{$q.Resource}}</h1>
+
+  <form class="filters-form" method="GET" action="/catalogue">
+    <input type="hidden" name="type" value="{{$q.Resource}}">
+
+    <label>
+      Recherche (nom ou description)
+      <input type="text" name="q" value="{{$q.Search}}" placeholder="Ex: Katana, Margit...">
+    </label>
+
+    <label>
+      Catégorie / Lieu / Rôle
+      <select name="category">
+        <option value="">Toutes</option>
+        {{range .Catalog.Categories}}
+        <option value="{{.}}" {{if eq . $q.Category}}selected{{end}}>{{.}}</option>
+        {{end}}
+      </select>
+    </label>
+
+    <label>
+      Valeur min ({{if eq $q.Resource "bosses"}}PV{{else}}Valeur{{end}})
+      <input type="number" step="any" min="0" name="min" value="{{$q.MinValue}}" placeholder="Ex: 100">
+    </label>
+
+    <label>
+      Tri
+      <select name="sort">
+        <option value="name_asc" {{if eq $q.SortBy "name_asc"}}selected{{end}}>Nom (A → Z)</option>
+        <option value="name_desc" {{if eq $q.SortBy "name_desc"}}selected{{end}}>Nom (Z → A)</option>
+        <option value="value_desc" {{if eq $q.SortBy "value_desc"}}selected{{end}}>Valeur / PV décroissant</option>
+        <option value="value_asc" {{if eq $q.SortBy "value_asc"}}selected{{end}}>Valeur / PV croissant</option>
+      </select>
+    </label>
+
+    <label>
+      Par page
+      <select name="limit">
+        <option value="10" {{if eq $q.PageSize 10}}selected{{end}}>10</option>
+        <option value="20" {{if eq $q.PageSize 20}}selected{{end}}>20</option>
+        <option value="30" {{if eq $q.PageSize 30}}selected{{end}}>30</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn">Appliquer</button>
+  </form>
+
+  <p class="result-count">
+    <strong>{{.Catalog.TotalFiltered}}</strong> résultat(s) — Page <strong>{{$q.Page}}</strong> / <strong>{{.Catalog.TotalPages}}</strong>
+  </p>
+
+  <section class="chart-box">
+    <h2>Répartition par catégorie / zone</h2>
+    {{.Catalog.ChartSVG}}
+  </section>
+
+  {{if .Catalog.Items}}
+  <div class="items-grid">
+    {{range .Catalog.Items}}
+    <article class="card item-card">
+      {{if .Image}}
+      <img src="{{.Image}}" alt="{{.Name}}" class="item-img">
+      {{end}}
+      <h3>{{.Name}}</h3>
+      <p class="meta">{{.Category}} · {{.Secondary}}</p>
+      <p class="meta">{{.MetricLabel}} : <strong>{{.MetricValue}}</strong></p>
+      <p class="desc">{{.Description}}</p>
+      <div class="card-actions">
+        <a class="btn" href="/detail?type={{.Resource}}&id={{.ID}}">Fiche détail</a>
+        <form method="POST" action="/favoris" class="inline-form">
+          <input type="hidden" name="type" value="{{.Resource}}">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button type="submit" class="btn btn-secondary">Favori</button>
+        </form>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <p class="empty-msg">Aucun élément ne correspond aux critères sélectionnés.</p>
+  {{end}}
+
+  <nav class="pagination" aria-label="Pagination">
+    {{if .Catalog.HasPrev}}
+    <a class="btn" href="{{.Catalog.PrevURL}}">Précédent</a>
+    {{else}}
+    <span class="btn disabled">Précédent</span>
+    {{end}}
+
+    <span>Page {{$q.Page}} sur {{.Catalog.TotalPages}}</span>
+
+    {{if .Catalog.HasNext}}
+    <a class="btn" href="{{.Catalog.NextURL}}">Suivant</a>
+    {{else}}
+    <span class="btn disabled">Suivant</span>
+    {{end}}
+  </nav>
+</section>
+{{end}}

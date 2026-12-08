@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "count": 3,
+  "data": [
+    {
+      "id": "fallback-weapon-1",
+      "name": "Uchigatana",
+      "image": "https://eldenring.fanapis.com/images/weapons/17f697254e6l0i1s9463i6g2t7v0r8.png",
+      "description": "Katana forgé dans les terres orientales, réputé pour sa lame recourbée tranchante.",
+      "category": "Katanas",
+      "weight": 5.5,
+      "attack": [
+        {"name": "Phy", "amount": 115},
+        {"name": "Crit", "amount": 100}
+      ],
+      "defence": [
+        {"name": "Phy", "amount": 45}
+      ]
+    },
+    {
+      "id": "fallback-weapon-2",
+      "name": "Moonveil",
+      "image": "https://eldenring.fanapis.com/images/weapons/17f69a873d2l0i1s9488i6g2t7v1a2.png",
+      "description": "Katana imprégné d'éclats de gloire céleste qui libère des vagues tranchantes.",
+      "category": "Katanas",
+      "weight": 6.5,
+      "attack": [
+        {"name": "Phy", "amount": 73},
+        {"name": "Mag", "amount": 87}
+      ],
+      "defence": [
+        {"name": "Phy", "amount": 42}
+      ]
+    },
+    {
+      "id": "fallback-weapon-3",
+      "name": "Greatsword",
+      "image": "https://eldenring.fanapis.com/images/weapons/17f69b112c1l0i1s9510i6g2t7v2b9.png",
+      "description": "Épée colossale à la lame massive conçue pour écraser les adversaires lourds.",
+      "category": "Colossal Swords",
+      "weight": 23.0,
+      "attack": [
+        {"name": "Phy", "amount": 164},
+        {"name": "Crit", "amount": 100}
+      ],
+      "defence": [
+        {"name": "Phy", "amount": 66}
+      ]
+    }
+  ]
+}

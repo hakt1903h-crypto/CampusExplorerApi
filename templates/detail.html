@@ -1,0 +1,23 @@
+{{define "content"}}
+{{if .Item}}
+<section class="detail-card">
+  <h1>{{.Item.Name}}</h1>
+  {{if .Item.Image}}
+  <img src="{{.Item.Image}}" alt="{{.Item.Name}}" class="detail-img">
+  {{end}}
+  <p><strong>Catégorie / Zone :</strong> {{.Item.Category}}</p>
+  <p><strong>Informations :</strong> {{.Item.Secondary}}</p>
+  <p><strong>{{.Item.MetricLabel}} :</strong> {{.Item.MetricValue}}</p>
+  <p><strong>Description :</strong> {{.Item.Description}}</p>
+
+  <div class="card-actions">
+    <a class="btn" href="/catalogue?type={{.Item.Resource}}">Retour au catalogue</a>
+    <form method="POST" action="/favoris" class="inline-form">
+      <input type="hidden" name="type" value="{{.Item.Resource}}">
+      <input type="hidden" name="id" value="{{.Item.ID}}">
+      <button type="submit" class="btn btn-secondary">Ajouter / Retirer des favoris</button>
+    </form>
+  </div>
+</section>
+{{end}}
+{{end}}

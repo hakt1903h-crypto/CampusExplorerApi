@@ -1,0 +1,51 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Elden Chronicles · Explorer</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link {{if eq .ActiveNav "home"}}active{{end}}" href="/">Accueil</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "weapons"}}active{{end}}" href="/catalogue?type=weapons">Armes</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "bosses"}}active{{end}}" href="/catalogue?type=bosses">Boss</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "armors"}}active{{end}}" href="/catalogue?type=armors">Tenues</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "npcs"}}active{{end}}" href="/catalogue?type=npcs">NPC</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "favorites"}}active{{end}}" href="/favoris">Favoris</a></li>
+          <li><a class="nav-link {{if eq .ActiveNav "about"}}active{{end}}" href="/a-propos">À propos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {{if .FromFallback}}
+    <div class="alert alert-warn" role="status">
+      Mode secours actif : l'API externe est indisponible, affichage d'une copie locale des données.
+    </div>
+    {{end}}
+    {{if .Message}}
+    <div class="alert alert-info" role="status">{{.Message}}</div>
+    {{end}}
+    {{template "content" .}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CampusLink Explorer — Projet Go (Bibliothèque standard uniquement).</p>
+      <p>Source des données : <a href="https://docs.eldenring.fanapis.com/" target="_blank" rel="noopener">Elden Ring Fan API</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
+{{end}}

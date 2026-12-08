@@ -1,0 +1,16 @@
+{{define "content"}}
+<section class="about-box">
+  <h1 class="page-title">À propos</h1>
+  <div class="divider"></div>
+
+  <h2>Équipe</h2>
+  <p class="desc">Projet réalisé dans le cadre de la mission FR05 CampusLink Explorer (Ynov Nanterre — B1 Cyber et B1 Info) sur l'univers d'Elden Ring.</p>
+
+  <h2>Journal de bord — Décisions techniques</h2>
+  <ul class="desc" style="padding-left: 1.25rem;">
+    <li><strong>Traitement en Go côté serveur :</strong> recherche, filtres combinables, tri et pagination sont exécutés en Go après récupération.</li>
+    <li><strong>Résilience et cache :</strong> délai maximal (`Timeout`), cache en mémoire, distinction 502/504 et repli sur copie locale (`data/`) si l'API est indisponible.</li>
+    <li><strong>Avec une semaine de plus :</strong> ajout d'une copie locale complète pour les quatre ressources et renforcement de la gestion des fichiers locaux.</li>
+  </ul>
+</section>
+{{end}}

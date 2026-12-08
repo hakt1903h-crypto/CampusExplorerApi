@@ -1,0 +1,30 @@
+{{define "content"}}
+<section class="hero">
+  <span class="hero-subtitle">Lève-toi, Sans-Éclat</span>
+  <h1>Archives de l'Entre-Terre</h1>
+  <p>Explorez les armes, les boss (localisation et PV), les tenues et les NPC d'Elden Ring via Go et l'Elden Ring Fan API.</p>
+</section>
+
+<section class="stats-grid">
+  <article class="card">
+    <h2>Armes</h2>
+    <p class="stat-number">{{index .Counts "weapons"}}</p>
+    <a class="btn" href="/catalogue?type=weapons">Voir les armes</a>
+  </article>
+  <article class="card">
+    <h2>Boss</h2>
+    <p class="stat-number">{{index .Counts "bosses"}}</p>
+    <a class="btn" href="/catalogue?type=bosses">Voir les boss</a>
+  </article>
+  <article class="card">
+    <h2>Tenues</h2>
+    <p class="stat-number">{{index .Counts "armors"}}</p>
+    <a class="btn" href="/catalogue?type=armors">Voir les tenues</a>
+  </article>
+  <article class="card">
+    <h2>NPC</h2>
+    <p class="stat-number">{{index .Counts "npcs"}}</p>
+    <a class="btn" href="/catalogue?type=npcs">Voir les NPC</a>
+  </article>
+</section>
+{{end}}
